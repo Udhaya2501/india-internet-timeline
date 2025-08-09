@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Internet in India (2004–Present)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .timeline-line {
+      background: linear-gradient(to bottom, #3b82f6, #8b5cf6, #10b981);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const timelineData = [
+      {
+        page: "Broadband and Early Mobile Internet (2004–2014)",
+        id: "broadband",
+        color: "blue",
+        icon: "💻",
+        description: "The foundation era of internet connectivity in India",
+        milestones: [
+          { year: 2004, event: "BSNL and MTNL expand DSL broadband to homes in cities", impact: "Internet access reaches urban households for the first time" },
+          { year: 2007, event: "Flipkart founded", impact: "E-commerce emerges in Indian market" },
+          { year: 2008, event: "Introduction of 3G networks (BSNL first, then private operators)", impact: "Mobile internet begins to take shape" },
+          { year: 2010, event: "Mobile internet gains traction in urban areas", impact: "Smartphone adoption starts growing" },
+          { year: 2010, event: "Snapdeal founded", impact: "E-commerce market expands with competition" },
+          { year: 2012, event: "Internet penetration reaches ~10% of population", impact: "Digital divide remains significant between urban and rural areas" }
+        ],
+        media: [
+          { 
+            type: "chart", 
+            title: "Internet Subscriber Growth (2004-2014)",
+            description: "Steady growth in internet subscribers during the broadband era", 
+            src: "https://via.placeholder.com/600x300/3b82f6/ffffff?text=Internet+Subscriber+Growth+Chart",
+            source: "TRAI Reports"
+          },
+          { 
+            type: "map", 
+            title: "3G Network Rollout Regions",
+            description: "Geographic expansion of 3G networks across major Indian cities", 
+            src: "https://via.placeholder.com/600x300/10b981/ffffff?text=3G+Coverage+Map",
+            source: "Telecom operators data"
+          },
+          { 
+            type: "image", 
+            title: "Early E-commerce Platforms",
+            description: "Screenshots of pioneering online shopping sites like Flipkart and Snapdeal", 
+            src: "https://via.placeholder.com/600x300/f59e0b/ffffff?text=Early+E-commerce+Screenshots",
+            source: "Web archive captures"
+          }
+        ]
+      },
+      {
+        page: "The 4G and Jio Revolution (2015–2020)",
+        id: "jio",
+        color: "purple",
+        icon: "📱",
+        description: "The transformative period that democratized internet access",
+        milestones: [
+          { year: 2016, event: "Reliance Jio launches with free data", impact: "Revolutionary: data becomes cheap and accessible to masses" },
+          { year: 2016, event: "Mobile internet users explode: 200M → 700M+", impact: "Unprecedented growth in digital connectivity" },
+          { year: 2017, event: "Video streaming and social media boom", impact: "YouTube, TikTok, WhatsApp usage surges dramatically" },
+          { year: 2018, event: "Rural internet access rises significantly", impact: "Digital divide starts closing as connectivity reaches villages" }
+        ],
+        media: [
+          { 
+            type: "video", 
+            title: "Jio Launch Campaigns",
+            description: "Advertisement clips showcasing the free data revolution", 
+            src: "https://via.placeholder.com/600x300/dc2626/ffffff?text=Jio+Advertisement+Clips",
+            source: "Reliance Jio marketing materials"
+          },
+          { 
+            type: "chart", 
+            title: "Data Consumption Explosion",
+            description: "Monthly data usage per user increased from MB to GB", 
+            src: "https://via.placeholder.com/600x300/7c3aed/ffffff?text=Data+Consumption+Growth",
+            source: "Industry analysis reports"
+          }
+        ]
+      },
+      {
+        page: "Public WiFi, Policy & Digital India (2015–Present)",
+        id: "digital-india",
+        color: "green",
+        icon: "🏛️",
+        description: "Government initiatives and infrastructure development",
+        milestones: [
+          { year: 2015, event: "Digital India mission begins", impact: "National push for e-governance and rural connectivity" },
+          { year: 2016, event: "RailTel/Google WiFi at railway stations", impact: "Public WiFi expands to transportation hubs" },
+          { year: 2017, event: "BharatNet fiber backbone connects 250,000+ villages", impact: "Rural infrastructure foundation laid" },
+          { year: 2020, event: "PM-WANI scheme launched for public WiFi", impact: "Systematic approach to public internet access" },
+          { year: 2022, event: "5G networks launch commercially", impact: "Foundation for future high-speed connectivity" }
+        ],
+        media: [
+          { 
+            type: "image", 
+            title: "RailTel WiFi Infrastructure",
+            description: "WiFi signs and setups at Indian railway stations", 
+            src: "https://via.placeholder.com/600x300/059669/ffffff?text=RailTel+WiFi+Station+Signs",
+            source: "Railway station photography"
+          },
+          { 
+            type: "map", 
+            title: "BharatNet Coverage",
+            description: "Fiber optic network rollout across Indian villages", 
+            src: "https://via.placeholder.com/600x300/ea580c/ffffff?text=BharatNet+Village+Coverage",
+            source: "Government digital infrastructure reports"
+          }
+        ]
+      }
+    ];
+
+    function NavBar() {
+      const [activeSection, setActiveSection] = React.useState('home');
+
+      const scrollToSection = (sectionId) => {
+        setActiveSection(sectionId);
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      React.useEffect(() => {
+        const handleScroll = () => {
+          const sections = ['home', 'broadband', 'jio', 'digital-india'];
+          const current = sections.find(section => {
+            const element = document.getElementById(section);
+            if (element) {
+              const rect = element.getBoundingClientRect();
+              return rect.top <= 100 && rect.bottom >= 100;
+            }
+            return false;
+          });
+          if (current) setActiveSection(current);
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      return (
+        <nav className="gradient-bg text-white p-4 fixed top-0 w-full z-50 shadow-2xl backdrop-blur-sm">
+          <div className="max-w-6xl mx-auto">
+            <ul className="flex space-x-8 justify-center">
+              <li>
+                <button 
+                  onClick={() => scrollToSection('home')} 
+                  className={`hover:bg-white hover:bg-opacity-20 px-4 py-2 rounded-full transition-all duration-300 font-medium ${activeSection === 'home' ? 'bg-white bg-opacity-20 scale-105' : ''}`}
+                >
+                  🏠 Home
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('broadband')} 
+                  className={`hover:bg-white hover:bg-opacity-20 px-4 py-2 rounded-full transition-all duration-300 font-medium ${activeSection === 'broadband' ? 'bg-white bg-opacity-20 scale-105' : ''}`}
+                >
+                  💻 2004–2014
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('jio')} 
+                  className={`hover:bg-white hover:bg-opacity-20 px-4 py-2 rounded-full transition-all duration-300 font-medium ${activeSection === 'jio' ? 'bg-white bg-opacity-20 scale-105' : ''}`}
+                >
+                  📱 2015–2020
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('digital-india')} 
+                  className={`hover:bg-white hover:bg-opacity-20 px-4 py-2 rounded-full transition-all duration-300 font-medium ${activeSection === 'digital-india' ? 'bg-white bg-opacity-20 scale-105' : ''}`}
+                >
+                  🏛️ Digital India
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      );
+    }
+
+    function TimelineCard({ milestone, index, color }) {
+      const colorClasses = {
+        blue: "border-l-blue-500 bg-blue-50",
+        purple: "border-l-purple-500 bg-purple-50",
+        green: "border-l-green-500 bg-green-50"
+      };
+
+      return (
+        <div className={`bg-white border-l-4 ${colorClasses[color]} p-6 rounded-r-xl shadow-lg mb-6 card-hover`}>
+          <div className="flex items-center mb-3">
+            <div className={`w-12 h-12 rounded-full bg-${color}-500 text-white flex items-center justify-center font-bold text-lg mr-4`}>
+              {milestone.year}
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">{milestone.event}</h3>
+          </div>
+          <p className="text-gray-600 ml-16 leading-relaxed">{milestone.impact}</p>
+        </div>
+      );
+    }
+
+    function MediaItem({ media, color }) {
+      const colorClasses = {
+        blue: "border-blue-200 bg-blue-50",
+        purple: "border-purple-200 bg-purple-50",
+        green: "border-green-200 bg-green-50"
+      };
+
+      return (
+        <div className={`${colorClasses[color]} border-2 p-6 rounded-xl shadow-lg mb-6 card-hover`}>
+          <h4 className="text-lg font-bold text-gray-800 mb-2">{media.title}</h4>
+          <p className="text-gray-600 mb-4 text-sm">{media.description}</p>
+          
+          <div className="relative overflow-hidden rounded-lg mb-3">
+            {media.type === "video" ? (
+              <div className="w-full h-64 bg-gray-800 rounded-lg flex items-center justify-center text-white">
+                <div className="text-center">
+                  <div className="text-4xl mb-2">📹</div>
+                  <div className="text-lg">Video Content</div>
+                  <div className="text-sm opacity-75">{media.title}</div>
+                </div>
+              </div>
+            ) : (
+              <img 
+                src={media.src} 
+                alt={media.description} 
+                className="w-full h-64 object-cover rounded-lg hover:scale-105 transition-transform duration-300" 
+              />
+            )}
+          </div>
+          
+          <p className="text-xs text-gray-500 italic">Source: {media.source}</p>
+        </div>
+      );
+    }
+
+    function HomePage() {
+      return (
+        <section id="home" className="min-h-screen gradient-bg text-white pt-20">
+          <div className="max-w-6xl mx-auto p-8">
+            <div className="text-center mb-16">
+              <h1 className="text-6xl font-bold mb-6 bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
+                The Internet in India
+              </h1>
+              <p className="text-3xl mb-4 opacity-90">(2004–Present)</p>
+              <p className="text-xl mb-12 opacity-80 max-w-4xl mx-auto leading-relaxed">
+                India's internet journey represents one of the most dramatic transformations in digital history. 
+                From low penetration in the early 2000s to becoming one of the world's largest online populations, 
+                explore the key phases of this remarkable evolution.
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+              <div className="bg-white bg-opacity-10 backdrop-blur-sm p-8 rounded-2xl shadow-2xl">
+                <h2 className="text-3xl font-semibold mb-6 text-yellow-300">🌟 Why India?</h2>
+                <p className="mb-6 text-lg opacity-90 leading-relaxed">
+                  Among Singapore, South Korea, and India, I chose India because its internet history during my lifetime 
+                  represents the most dramatic and transformative journey in the world.
+                </p>
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-3">
+                    <span className="text-2xl">⚡</span>
+                    <div>
+                      <strong className="text-yellow-300">Rapid transformation:</strong>
+                      <span className="opacity-90"> From 37M users (2004) to 800M+ users (2024)</span>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <span className="text-2xl">🏛️</span>
+                    <div>
+                      <strong className="text-yellow-300">Government initiatives:</strong>
+                      <span className="opacity-90"> Digital India, BharatNet, PM-WANI schemes</span>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <span className="text-2xl">📶</span>
+                    <div>
+                      <strong className="text-yellow-300">Innovation at scale:</strong>
+                      <span className="opacity-90"> Public WiFi projects and affordable data revolution</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-white bg-opacity-10 backdrop-blur-sm p-8 rounded-2xl shadow-2xl">
+                <h2 className="text-3xl font-semibold mb-6 text-yellow-300">📊 Journey Overview</h2>
+                <div className="space-y-6">
+                  {timelineData.map((phase, index) => (
+                    <div key={index} className="bg-white bg-opacity-10 p-4 rounded-xl hover:bg-opacity-20 transition-all duration-300 cursor-pointer"
+                         onClick={() => document.getElementById(phase.id).scrollIntoView({behavior: 'smooth'})}>
+                      <div className="flex items-center space-x-3 mb-2">
+                        <span className="text-2xl">{phase.icon}</span>
+                        <strong className="text-yellow-300">{phase.page.split('(')[0].trim()}</strong>
+                      </div>
+                      <p className="opacity-90 text-sm ml-8">{phase.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <div className="inline-block bg-white bg-opacity-10 backdrop-blur-sm p-8 rounded-2xl shadow-2xl">
+                <h3 className="text-2xl font-semibold mb-6 text-yellow-300">📈 Current Impact</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div className="text-center">
+                    <div className="text-4xl font-bold text-orange-300 mb-2">800M+</div>
+                    <div className="opacity-80">Internet Users</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-4xl font-bold text-orange-300 mb-2">18.8GB</div>
+                    <div className="opacity-80">Monthly Data per User</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-4xl font-bold text-orange-300 mb-2">54%</div>
+                    <div className="opacity-80">Population Penetration</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function TimelinePage({ data }) {
+      const colorMap = {
+        blue: "from-blue-50 to-blue-100",
+        purple: "from-purple-50 to-purple-100", 
+        green: "from-green-50 to-green-100"
+      };
+
+      return (
+        <section id={data.id} className={`min-h-screen bg-gradient-to-br ${colorMap[data.color]} pt-24 pb-16`}>
+          <div className="max-w-7xl mx-auto p-8">
+            <div className="text-center mb-12">
+              <div className="text-6xl mb-4">{data.icon}</div>
+              <h1 className="text-5xl font-bold text-gray-800 mb-4">
+                {data.page}
+              </h1>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                {data.description}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+              {/* Timeline Section - Takes 2 columns */}
+              <div className="xl:col-span-2">
+                <div className="bg-white p-8 rounded-2xl shadow-xl">
+                  <h2 className="text-3xl font-semibold mb-8 text-gray-800 flex items-center">
+                    <span className="mr-3">📅</span>
+                    Key Milestones
+                  </h2>
+                  <div className="relative">
+                    <div className="absolute left-6 top-0 bottom-0 w-1 timeline-line rounded-full opacity-20"></div>
+                    {data.milestones.map((milestone, index) => (
+                      <TimelineCard key={index} milestone={milestone} index={index} color={data.color} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              {/* Media Section - Takes 1 column */}
+              <div className="xl:col-span-1">
+                <div className="bg-white p-8 rounded-2xl shadow-xl h-fit">
+                  <h2 className="text-3xl font-semibold mb-8 text-gray-800 flex items-center">
+                    <span className="mr-3">🎯</span>
+                    Supporting Media
+                  </h2>
+                  {data.media.map((media, index) => (
+                    <MediaItem key={index} media={media} color={data.color} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function App() {
+      return (
+        <div>
+          <NavBar />
+          <HomePage />
+          {timelineData.map((data, index) => (
+            <TimelinePage key={index} data={data} />
+          ))}
+          <footer className="bg-gray-900 text-white p-8 text-center">
+            <div className="max-w-4xl mx-auto">
+              <h3 className="text-2xl font-bold mb-4">📚 Academic Project</h3>
+              <p className="mb-4">© 2024 The Internet in India Timeline</p>
+              <div className="text-sm text-gray-400 space-y-2">
+                <p><strong>Primary Sources:</strong> TRAI reports, Government digital infrastructure publications</p>
+                <p><strong>Industry Analysis:</strong> Telecom operator data, Market research reports</p>
+                <p><strong>Media Sources:</strong> Web archives, Official marketing materials, Government photography</p>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
